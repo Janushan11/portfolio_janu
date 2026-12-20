@@ -1,78 +1,39 @@
-# Portfolio Project
+# Janushan Kalaikumar: Developer Portfolio
 
-A modern, production-ready React portfolio built with TypeScript, Vite, and Tailwind CSS.
+Personal portfolio of **Janushan Kalaikumar**, full-stack developer (MERN · Spring Boot + React) with QA automation experience.
+Live: https://portfolio-janu-nine.vercel.app
 
-## Tech Stack
+## Tech
 
-- **React 19** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **React Router DOM** - Client-side routing
+A static site with no framework runtime:
 
-## Project Structure
+- `index.html`: the single-page portfolio (hero, about, skills, experience, projects, education, contact)
+- `qa-experience.html`: details of the QA internship at Bohar Solutions
+- `assets/css/input.css` → compiled to `assets/css/styles.css` with **Tailwind CSS v3** (dark mode via the `dark` class)
+- `assets/js/projects.js`: **project data** (the single source for the project cards and the details modal)
+- `assets/js/main.js`: theme toggle, typing effect, mobile menu, scroll spy, reveal animations, project filter and modal, contact form
+- `assets/img/`: optimised WebP images, generated SVG project covers, favicon and OG image
+- `Janushan_Kalaikumar_Resume.pdf`: the downloadable CV
 
-```
-src/
-├── components/          # Reusable UI components
-│   └── layout/         # Layout components (Navbar, Footer, MainLayout)
-├── pages/              # Route-level page components
-│   ├── Home.tsx
-│   ├── About.tsx
-│   ├── Projects.tsx
-│   └── Contact.tsx
-├── config/             # Application configuration
-│   └── routes.ts       # Centralized route definitions
-├── App.tsx             # Root component with routing setup
-├── main.tsx            # Application entry point
-└── index.css           # Global styles with Tailwind directives
-```
+## Editing
 
-## Architecture Decisions
-
-### Folder Structure
-- **components/** - Reusable components organized by feature/type
-- **pages/** - Route-level components (one per route)
-- **config/** - Configuration files (routes, constants, etc.)
-- **layout/** - Components that provide page structure
-
-### Component Organization
-- **Layout Components** - Shared UI structure (Navbar, Footer, MainLayout)
-- **Page Components** - Full-page components for each route
-- **Separation of Concerns** - Each component has a single responsibility
-
-### Routing
-- Uses React Router DOM v7 with nested routes
-- MainLayout wraps all pages for consistent structure
-- Routes defined in `config/routes.ts` for maintainability
-
-## Getting Started
-
-### Install Dependencies
 ```bash
-npm install
+npm install          # installs the Tailwind CLI (dev only)
+npm run watch:css    # rebuild CSS while editing
+npm run build:css    # minified build; commit assets/css/styles.css
+npm run dev          # local server on http://localhost:5173
 ```
 
-### Development Server
-```bash
-npm run dev
-```
+The compiled `styles.css` is committed, so Vercel needs no install step.
+To add a project, add an entry to `assets/js/projects.js`.
+To update the CV, replace `Janushan_Kalaikumar_Resume.pdf` (and the copy in `public/`).
 
-### Build for Production
-```bash
-npm run build
-```
+### Contact form
 
-### Preview Production Build
-```bash
-npm run preview
-```
+The form opens the visitor's email app (`mailto:`) by default. To send messages directly instead,
+fill in `publicKey` and `templateId` in `EMAILJS_CONFIG` in `assets/js/main.js`. The EmailJS script then loads automatically.
 
-## Next Steps
+## Deployment (Vercel)
 
-- Add UI design and styling
-- Implement page content
-- Add animations and transitions
-- Set up state management if needed
-- Add form handling for contact page
-- Implement project showcase components
+`vercel.json` runs `build.sh`, which copies `public/*` into the root, and serves the repository root.
+Keep `public/qa-experience.html` and `public/Janushan_Kalaikumar_Resume.pdf` in sync with the root copies.

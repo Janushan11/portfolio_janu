@@ -1,8 +1,7 @@
 {
   "version": 2,
-  "buildCommand": "bash -c 'chmod +x build.sh && ./build.sh'",
+  "buildCommand": "if [ -d public ]; then cp -r public/* . ; fi; test -f index.html && echo 'Static build ready'",
   "outputDirectory": ".",
   "framework": null,
   "installCommand": "echo 'No dependencies to install'"
 }
-
